@@ -11,6 +11,7 @@ REPO = Path(__file__).resolve().parent.parent
 # Every key a renderer looks up must exist in the glossary.
 REQUIRED_KEYS = [
     "ai_adoption", "delivery_health", "readiness", "before_after", "trajectory",
+    "survival",
     "change_size_discipline", "test_discipline", "knowledge_distribution",
     "entry_point", "agent_instructions", "module_coverage", "setup_tooling",
     "doc_integrity", "doc_freshness",
@@ -47,7 +48,7 @@ class TestSelfDocumentingHtml(unittest.TestCase):
         self.assertIn("class='tip'", h)             # layer 2 tooltips present
         self.assertIn("title=", h)
         # a known tip string appears (escaped HTML still contains the words)
-        self.assertIn("squash-merges drop", h)
+        self.assertIn("preserves co-authors", h)
 
     def test_unified_html_tooltips_on_readiness_categories(self):
         h = report.render_unified_html(self.impact, self.readiness)
